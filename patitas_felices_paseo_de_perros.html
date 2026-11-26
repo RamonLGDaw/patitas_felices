@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patitas Felices | Paseos de Perros Seguros y Divertidos</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración personalizada de colores y fuentes en Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crema: {
+                            50: '#FDFBF7',
+                            100: '#F7F3EB',
+                            200: '#EFE7D6',
+                        },
+                        bosque: {
+                            600: '#255243',
+                            700: '#1B3B30',
+                            800: '#132A22',
+                            900: '#0C1C16',
+                        },
+                        terracota: {
+                            500: '#E86A33',
+                            600: '#D15620',
+                            700: '#B04416',
+                        },
+                        mostaza: {
+                            400: '#F2B705',
+                            500: '#D9A304',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Fuentes modernas de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos personalizados para micro-interacciones y animaciones suaves */
+        body {
+            background-color: #FDFBF7;
+            color: #132A22;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Outfit', sans-serif;
+        }
+        
+        /* Animación flotante para elementos visuales */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 6s ease-in-out 2s infinite;
+        }
+
+        /* Transición suave para el acordeón FAQ */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+        .faq-item.active .faq-content {
+            max-height: 300px;
+            opacity: 1;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Efecto de elevación en tarjetas */
+        .card-hover {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracota-500 selection:text-white">
+
+    <!-- 1. BARRA DE NAVEGACIÓN RESPONSIVA -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-crema-50/90 backdrop-blur-md border-b border-crema-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-bosque-700 text-crema-50 flex items-center justify-center shadow-md group-hover:bg-terracota-500 transition-colors duration-300">
+                        <!-- Icono SVG Huella -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 10c-2.21 0-4 1.79-4 4 0 1.86 1.28 3.41 3 3.86V20h2v-2.14c1.72-.45 3-2 3-3.86 0-2.21-1.79-4-4-4zm-6.5-1C6.88 9 8 7.88 8 6.5S6.88 4 5.5 4 3 5.12 3 6.5 4.12 9 5.5 9zm13 0c1.38 0 2.5-1.12 2.5-2.5S19.88 4 18.5 4 16 5.12 16 6.5s1.12 2.5 2.5 2.5zM9.5 6C10.88 6 12 4.88 12 3.5S10.88 1 9.5 1 7 2.12 7 3.5 8.12 6 9.5 6zm5 0c1.38 0 2.5-1.12 2.5-2.5S15.88 1 14.5 1 12 2.12 12 3.5 13.12 6 14.5 6z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-bosque-800">Patitas<span class="text-terracota-500">Felices</span></span>
+                        <span class="block text-[11px] font-medium text-bosque-600/80 -mt-1">Paseos con amor y GPS</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de navegación Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#como-funciona" class="text-sm font-semibold text-bosque-800 hover:text-terracota-500 transition-colors">Cómo Funciona</a>
+                    <a href="#servicios" class="text-sm font-semibold text-bosque-800 hover:text-terracota-500 transition-colors">Servicios y Tarifas</a>
+                    <a href="#beneficios" class="text-sm font-semibold text-bosque-800 hover:text-terracota-500 transition-colors">Por Qué Elegirnos</a>
+                    <a href="#testimonios" class="text-sm font-semibold text-bosque-800 hover:text-terracota-500 transition-colors">Testimonios</a>
+                    <a href="#faq" class="text-sm font-semibold text-bosque-800 hover:text-terracota-500 transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Botón CTA Desktop & Menú Hamburguesa Móvil -->
+                <div class="flex items-center gap-3">
+                    <a href="#reservar" class="hidden sm:inline-flex items-center gap-2 bg-terracota-500 hover:bg-terracota-600 text-white font-semibold text-sm px-5 py-3 rounded-2xl shadow-lg shadow-terracota-500/25 transition-all hover:scale-105 active:scale-95">
+                        <span>Reservar Paseo</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </a>
+
+                    <!-- Botón Menú Móvil -->
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl bg-crema-100 text-bosque-800 hover:bg-crema-200 transition-colors focus:outline-none">
+                        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-crema-50 border-b border-crema-200 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#como-funciona" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-bosque-800 hover:bg-crema-100">Cómo Funciona</a>
+            <a href="#servicios" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-bosque-800 hover:bg-crema-100">Servicios y Tarifas</a>
+            <a href="#beneficios" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-bosque-800 hover:bg-crema-100">Por Qué Elegirnos</a>
+            <a href="#testimonios" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-bosque-800 hover:bg-crema-100">Testimonios</a>
+            <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-bosque-800 hover:bg-crema-100">Preguntas Frecuentes</a>
+            <div class="pt-2">
+                <a href="#reservar" class="mobile-link block w-full text-center bg-terracota-500 text-white font-bold py-3.5 rounded-2xl shadow-md">
+                    Reservar Paseo Ahora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. SECCIÓN HERO -->
+    <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+        <!-- Elementos decorativos de fondo -->
+        <div class="absolute top-20 right-0 -z-10 w-96 h-96 bg-terracota-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 left-0 -z-10 w-80 h-80 bg-bosque-600/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Columna Izquierda: Texto Persuasivo y Estadísticas -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-bosque-700/10 text-bosque-700 font-semibold text-xs sm:text-sm mb-6">
+                        <span class="w-2 h-2 rounded-full bg-terracota-500 animate-ping"></span>
+                        <span>Primer paseo de prueba con 50% de descuento</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-bosque-900 leading-[1.12] tracking-tight mb-6">
+                        Paseos felices para tu mejor amigo, <span class="text-terracota-500 relative inline-block">
+                            tranquilidad total
+                            <svg class="absolute -bottom-2 left-0 w-full h-3 text-mostaza-400/70" viewBox="0 0 200 12" fill="none">
+                                <path d="M2 9.5C55 2.5 145 2.5 198 9.5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </span> para ti.
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-bosque-800/80 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Paseadores certificados y amantes de los animales. Sigue cada paso en tiempo real con nuestro GPS, recibe fotos durante el recorrido y asegura su bienestar diario.
+                    </p>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-12">
+                        <a href="#reservar" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-terracota-500 hover:bg-terracota-600 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-terracota-500/25 transition-all hover:-translate-y-0.5">
+                            <span>Reservar su primer paseo</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                        <a href="#servicios" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-crema-100 text-bosque-800 border-2 border-crema-200 font-bold text-base px-8 py-4 rounded-2xl transition-all">
+                            <span>Ver tarifas y planes</span>
+                        </a>
+                    </div>
+
+                    <!-- Estadísticas Rápidas -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-crema-200 max-w-xl mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-bosque-800">+12.400</p>
+                            <p class="text-xs sm:text-sm font-medium text-bosque-600">Paseos realizados</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-bosque-800">+850</p>
+                            <p class="text-xs sm:text-sm font-medium text-bosque-600">Peludos felices</p>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-center lg:justify-start gap-1">
+                                <p class="font-display font-extrabold text-2xl sm:text-3xl text-bosque-800">4.9</p>
+                                <svg class="w-6 h-6 text-mostaza-400 fill-current" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                            </div>
+                            <p class="text-xs sm:text-sm font-medium text-bosque-600">Valoración media</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Ilustración / Tarjeta Visual Interactiva -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Tarjeta Principal con Imagen y Fallbacks -->
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-bosque-700 aspect-[4/5]">
+                            <img 
+                                src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80" 
+                                alt="Perros felices paseando en el parque" 
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x750/255243/FDFBF7?text=Paseos+Felices+%F0%9F%90%B6';"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-bosque-900/75 via-transparent to-transparent"></div>
+                            
+                            <!-- Info superpuesta en parte inferior de la imagen -->
+                            <div class="absolute bottom-5 left-5 right-5 text-white">
+                                <span class="inline-block px-3 py-1 rounded-full bg-terracota-500 text-xs font-bold uppercase tracking-wider mb-2">En directo ahora</span>
+                                <p class="font-display font-bold text-xl">Paseo Aventura · Parque del Retiro</p>
+                                <p class="text-sm text-crema-100/90">Toby y Luna · Con paseadora Laura M.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta Flotante 1: Notificación GPS -->
+                        <div class="animate-float absolute -top-5 -left-4 sm:-left-8 bg-white p-4 rounded-2xl shadow-xl border border-crema-200 max-w-[230px]">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-green-100 text-green-700 flex items-center justify-center shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-bosque-900">Ruta GPS Activa</p>
+                                    <p class="text-[11px] text-bosque-600">2.4 km recorridos · 38 min</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta Flotante 2: Reporte de bienestar -->
+                        <div class="animate-float-delayed absolute -bottom-6 -right-3 sm:-right-6 bg-white p-4 rounded-2xl shadow-xl border border-crema-200">
+                            <div class="flex items-center gap-3">
+                                <div class="flex -space-x-2">
+                                    <span class="w-9 h-9 rounded-full bg-mostaza-400/20 text-mostaza-500 flex items-center justify-center text-lg border-2 border-white">💧</span>
+                                    <span class="w-9 h-9 rounded-full bg-terracota-500/20 text-terracota-600 flex items-center justify-center text-lg border-2 border-white">🎾</span>
+                                    <span class="w-9 h-9 rounded-full bg-bosque-600/20 text-bosque-700 flex items-center justify-center text-lg border-2 border-white">📸</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-bosque-900">¡Reporte enviado!</p>
+                                    <p class="text-[11px] text-bosque-600">Bebió agua y jugó con pelota</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECCIÓN CÓMO FUNCIONA (3 PASOS CLAROS) -->
+    <section id="como-funciona" class="py-20 bg-crema-100/80 border-y border-crema-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-terracota-500 font-bold text-sm uppercase tracking-wider">Sencillo y sin estrés</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-bosque-900 mt-2 mb-4">¿Cómo funciona Patitas Felices?</h2>
+                <p class="text-bosque-800/75 text-base sm:text-lg">En menos de 2 minutos organizamos el paseo ideal adaptado a la energía y personalidad de tu perro.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <!-- Línea conectora en desktop -->
+                <div class="hidden md:block absolute top-14 left-1/6 right-1/6 h-0.5 border-t-2 border-dashed border-bosque-600/30 z-0"></div>
+
+                <!-- Paso 1 -->
+                <div class="relative z-10 bg-white rounded-3xl p-8 shadow-sm border border-crema-200 card-hover text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-bosque-700 text-white flex items-center justify-center shadow-lg relative">
+                        <span class="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full bg-terracota-500 text-white font-display font-bold text-sm flex items-center justify-center border-2 border-white">1</span>
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-bosque-900 mb-3">Reserva tu horario</h3>
+                    <p class="text-bosque-800/75 text-sm leading-relaxed">
+                        Elige el tipo de paseo, los días y la franja horaria que mejor encaje con tu rutina. Sin compromisos ni permanencias.
+                    </p>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="relative z-10 bg-white rounded-3xl p-8 shadow-sm border border-crema-200 card-hover text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-bosque-700 text-white flex items-center justify-center shadow-lg relative">
+                        <span class="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full bg-terracota-500 text-white font-display font-bold text-sm flex items-center justify-center border-2 border-white">2</span>
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-bosque-900 mb-3">Conoce a tu paseador</h3>
+                    <p class="text-bosque-800/75 text-sm leading-relaxed">
+                        Asignamos un paseador verificado de tu barrio. Antes del primer paseo hacemos una presentación gratuita para que tu peludo coja confianza.
+                    </p>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="relative z-10 bg-white rounded-3xl p-8 shadow-sm border border-crema-200 card-hover text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-bosque-700 text-white flex items-center justify-center shadow-lg relative">
+                        <span class="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full bg-terracota-500 text-white font-display font-bold text-sm flex items-center justify-center border-2 border-white">3</span>
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-bosque-900 mb-3">Paseo con GPS y fotos</h3>
+                    <p class="text-bosque-800/75 text-sm leading-relaxed">
+                        Sigue la ruta en directo desde tu móvil y recibe fotos, vídeos y un resumen detallado de actividad al regresar a casa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SECCIÓN DE SERVICIOS Y TARIFAS INTERACTIVAS -->
+    <section id="servicios" class="py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-terracota-500 font-bold text-sm uppercase tracking-wider">Planes transparentes</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-bosque-900 mt-2 mb-4">Servicios y Tarifas</h2>
+                <p class="text-bosque-800/75 text-base sm:text-lg">Selecciona el plan que mejor se adapte a tu perro. Todos los paseos incluyen seguro veterinario, agua fresca y seguimiento GPS.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Plan 1: Paseo Express 30 min -->
+                <div class="bg-white rounded-3xl p-8 border-2 border-crema-200 shadow-sm flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-extrabold text-bosque-900">Paseo Express</h3>
+                                <p class="text-sm font-medium text-bosque-600">30 minutos · Ideal cachorros o seniors</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-crema-100 text-bosque-700 text-xs font-bold">Rápido</span>
+                        </div>
+                        
+                        <div class="my-6 flex items-baseline gap-1">
+                            <span class="font-display font-extrabold text-4xl text-bosque-900">12€</span>
+                            <span class="text-bosque-600 text-sm font-medium">/ paseo</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-bosque-800/85 mb-8">
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-bosque-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>30 min de paseo por su zona habitual</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-bosque-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Paseo 100% individual (solo tu perro)</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-bosque-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Rastreo GPS en tiempo real</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-bosque-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Renovación de agua y limpieza de patitas</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectServicePlan('Paseo Express (30 min - 12€)')" class="w-full py-3.5 px-6 rounded-2xl border-2 border-bosque-700 text-bosque-800 hover:bg-bosque-700 hover:text-white font-bold text-sm transition-colors cursor-pointer">
+                        Seleccionar Paseo Express
+                    </button>
+                </div>
+
+                <!-- Plan 2: Paseo Aventura 60 min (Destacado) -->
+                <div class="bg-bosque-800 text-white rounded-3xl p-8 border-2 border-bosque-700 shadow-2xl flex flex-col justify-between relative card-hover lg:-translate-y-3">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-terracota-500 text-white text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md">
+                        Más Popular
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-start mb-4 mt-2">
+                            <div>
+                                <h3 class="text-2xl font-extrabold text-white">Paseo Aventura</h3>
+                                <p class="text-sm font-medium text-crema-200">60 minutos · Ejercicio y estimulación</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-white/10 text-mostaza-400 text-xs font-bold">Top</span>
+                        </div>
+                        
+                        <div class="my-6 flex items-baseline gap-1">
+                            <span class="font-display font-extrabold text-5xl text-white">18€</span>
+                            <span class="text-crema-200 text-sm font-medium">/ paseo</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-crema-100 mb-8">
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-terracota-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>60 min completos en parques y zonas verdes</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-terracota-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Juegos de olfato, pelota y socialización</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-terracota-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>GPS en vivo + mínimo 3 fotos o vídeo</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-terracota-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Seguro veterinario premium incluido</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-terracota-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Individual o grupo máx. 2 perros compatibles</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectServicePlan('Paseo Aventura (60 min - 18€)')" class="w-full py-4 px-6 rounded-2xl bg-terracota-500 hover:bg-terracota-600 text-white font-bold text-sm shadow-lg shadow-terracota-500/30 transition-all cursor-pointer">
+                        Seleccionar Paseo Aventura
+                    </button>
+                </div>
+
+                <!-- Plan 3: Bono Semanal -->
+                <div class="bg-white rounded-3xl p-8 border-2 border-crema-200 shadow-sm flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-extrabold text-bosque-900">Bono Semanal</h3>
+                                <p class="text-sm font-medium text-bosque-600">5 paseos de 60 min · Lunes a Viernes</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-green-100 text-green-800 text-xs font-bold">Ahorra 15€</span>
+                        </div>
+                        
+                        <div class="my-6 flex items-baseline gap-1">
+                            <span class="font-display font-extrabold text-4xl text-bosque-900">75€</span>
+                            <span class="text-bosque-600 text-sm font-medium">/ semana (15€/paseo)</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-bosque-800/85 mb-8">
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-bosque-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>5 Paseos Aventura de 60 minutos</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-bosque-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Mismo paseador fijo asignado siempre</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-bosque-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Flexibilidad para reprogramar días</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-bosque-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Prioridad en festivos y fines de semana</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectServicePlan('Bono Semanal (5 paseos - 75€)')" class="w-full py-3.5 px-6 rounded-2xl border-2 border-bosque-700 text-bosque-800 hover:bg-bosque-700 hover:text-white font-bold text-sm transition-colors cursor-pointer">
+                        Seleccionar Bono Semanal
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SECCIÓN POR QUÉ ELEGIRNOS -->
+    <section id="beneficios" class="py-20 bg-bosque-900 text-crema-50 rounded-[2.5rem] mx-2 sm:mx-6 lg:mx-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-terracota-500 font-bold text-sm uppercase tracking-wider">Seguridad y cariño</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-6 leading-tight">
+                        Tu perro no es una mascota más, es parte de tu familia.
+                    </h2>
+                    <p class="text-crema-200/85 text-base leading-relaxed mb-8">
+                        Sabemos lo importante que es dejar a tu compañero en buenas manos. Por eso hemos diseñado el estándar de seguridad más alto del sector.
+                    </p>
+                    <a href="#reservar" class="inline-flex items-center gap-2 bg-terracota-500 hover:bg-terracota-600 text-white font-bold px-7 py-3.5 rounded-2xl transition-all">
+                        <span>Solicitar entrevista gratuita</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+                    <!-- Beneficio 1 -->
+                    <div class="bg-bosque-800/90 border border-bosque-700 p-6 rounded-3xl">
+                        <div class="w-12 h-12 rounded-2xl bg-terracota-500/20 text-terracota-500 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Seguimiento GPS en vivo</h3>
+                        <p class="text-sm text-crema-200/75 leading-relaxed">
+                            Recibe un enlace privado al iniciar el paseo para ver en tiempo real por dónde camina tu perro, la distancia y duración exacta.
+                        </p>
+                    </div>
+
+                    <!-- Beneficio 2 -->
+                    <div class="bg-bosque-800/90 border border-bosque-700 p-6 rounded-3xl">
+                        <div class="w-12 h-12 rounded-2xl bg-mostaza-400/20 text-mostaza-400 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Paseadores verificados</h3>
+                        <p class="text-sm text-crema-200/75 leading-relaxed">
+                            Solo el 12% de los candidatos supera nuestras entrevistas presenciales, pruebas prácticas de manejo canino y verificación de identidad.
+                        </p>
+                    </div>
+
+                    <!-- Beneficio 3 -->
+                    <div class="bg-bosque-800/90 border border-bosque-700 p-6 rounded-3xl">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Seguro veterinario incluido</h3>
+                        <p class="text-sm text-crema-200/75 leading-relaxed">
+                            Cada paseo cuenta con cobertura de responsabilidad civil y asistencia veterinaria de urgencia sin coste adicional para ti.
+                        </p>
+                    </div>
+
+                    <!-- Beneficio 4 -->
+                    <div class="bg-bosque-800/90 border border-bosque-700 p-6 rounded-3xl">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Individuales o grupos mini</h3>
+                        <p class="text-sm text-crema-200/75 leading-relaxed">
+                            Nunca paseamos manadas grandes. Ofrecemos paseos 100% individuales o en parejas de perros previamente compatibles.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SECCIÓN DE TESTIMONIOS CON FILTRO INTERACTIVO -->
+    <section id="testimonios" class="py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-terracota-500 font-bold text-sm uppercase tracking-wider">Opiniones reales</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-bosque-900 mt-2">Lo que dicen nuestros clientes</h2>
+                </div>
+
+                <!-- Filtro interactivo por tamaño/tipo de perro -->
+                <div class="flex flex-wrap gap-2" id="testimonial-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-bosque-700 text-white transition-all cursor-pointer">Todos</button>
+                    <button data-filter="pequeno" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-crema-100 text-bosque-800 hover:bg-crema-200 transition-all cursor-pointer">Perros Pequeños</button>
+                    <button data-filter="grande" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-crema-100 text-bosque-800 hover:bg-crema-200 transition-all cursor-pointer">Perros Grandes</button>
+                    <button data-filter="cachorro" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-crema-100 text-bosque-800 hover:bg-crema-200 transition-all cursor-pointer">Cachorros / Seniors</button>
+                </div>
+            </div>
+
+            <!-- Grid de Testimonios -->
+            <div id="testimonials-grid" class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonio 1 -->
+                <div class="testimonial-card bg-white p-7 rounded-3xl border border-crema-200 shadow-sm flex flex-col justify-between" data-category="grande">
+                    <div>
+                        <div class="flex items-center gap-1 text-mostaza-400 mb-4">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="text-bosque-800/85 text-sm leading-relaxed italic mb-6">
+                            "Bruno es un Golden de 34 kg con muchísima energía. Desde que Laura lo saca con el Paseo Aventura los días que teletrabajo desde la oficina, vuelve relajado y feliz. ¡Me encantan las fotos que manda!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 pt-4 border-t border-crema-100">
+                        <div class="w-11 h-11 rounded-full bg-bosque-700 text-white font-bold flex items-center justify-center">CM</div>
+                        <div>
+                            <p class="font-bold text-sm text-bosque-900">Carlos Mendoza</p>
+                            <p class="text-xs text-bosque-600">Dueño de Bruno (Golden Retriever)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="testimonial-card bg-white p-7 rounded-3xl border border-crema-200 shadow-sm flex flex-col justify-between" data-category="pequeno">
+                    <div>
+                        <div class="flex items-center gap-1 text-mostaza-400 mb-4">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="text-bosque-800/85 text-sm leading-relaxed italic mb-6">
+                            "Kira es algo miedosa con perros grandes, así que pedimos paseos individuales. El trato fue súper respetuoso desde la primera presentación. Poder ver el mapa GPS me da una paz mental increíble."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 pt-4 border-t border-crema-100">
+                        <div class="w-11 h-11 rounded-full bg-terracota-500 text-white font-bold flex items-center justify-center">ER</div>
+                        <div>
+                            <p class="font-bold text-sm text-bosque-900">Elena Rodríguez</p>
+                            <p class="text-xs text-bosque-600">Dueña de Kira (Teckel Mini)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="testimonial-card bg-white p-7 rounded-3xl border border-crema-200 shadow-sm flex flex-col justify-between" data-category="cachorro">
+                    <div>
+                        <div class="flex items-center gap-1 text-mostaza-400 mb-4">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="text-bosque-800/85 text-sm leading-relaxed italic mb-6">
+                            "Contratamos el Bono Semanal para nuestro cachorro Coco de 5 meses para ayudarle con sus rutinas a mediodía. Han sido puntuales al minuto y muy cariñosos con él."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 pt-4 border-t border-crema-100">
+                        <div class="w-11 h-11 rounded-full bg-mostaza-500 text-white font-bold flex items-center justify-center">MG</div>
+                        <div>
+                            <p class="font-bold text-sm text-bosque-900">Marta & Javier</p>
+                            <p class="text-xs text-bosque-600">Dueños de Coco (Cachorro Mestizo)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SECCIÓN PREGUNTAS FRECUENTES (ACORDEÓN JS) -->
+    <section id="faq" class="py-20 bg-crema-100/80 border-t border-crema-200/70">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-terracota-500 font-bold text-sm uppercase tracking-wider">Resolvemos tus dudas</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-bosque-900 mt-2">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- FAQ 1 -->
+                <div class="faq-item active bg-white rounded-2xl border border-crema-200 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 font-bold text-bosque-900 hover:text-terracota-500 transition-colors cursor-pointer">
+                        <span>¿Qué pasa si llueve el día del paseo?</span>
+                        <svg class="faq-icon w-5 h-5 text-bosque-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-6">
+                        <p class="pb-5 text-sm text-bosque-800/80 leading-relaxed">
+                            ¡Paseamos llueva o truene! Nuestros paseadores van equipados y si tu perro tiene chubasquero se lo ponemos encantados. Al regresar a casa, dedicamos los últimos minutos a secar bien sus patitas y pelaje con su toalla. Si hay alerta meteorológica extrema, puedes reprogramar sin coste.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-white rounded-2xl border border-crema-200 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 font-bold text-bosque-900 hover:text-terracota-500 transition-colors cursor-pointer">
+                        <span>¿Cómo funciona la entrega de llaves si no estoy en casa?</span>
+                        <svg class="faq-icon w-5 h-5 text-bosque-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-6">
+                        <p class="pb-5 text-sm text-bosque-800/80 leading-relaxed">
+                            Durante la visita de presentación gratuita previa al primer paseo, puedes entregarnos una copia de llaves bajo recibo firmado y protocolo de custodia codificada (nunca llevan tu dirección escrita), o bien dejarlas en portería o caja de seguridad con código.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-white rounded-2xl border border-crema-200 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 font-bold text-bosque-900 hover:text-terracota-500 transition-colors cursor-pointer">
+                        <span>¿Aceptáis perros que tiran de la correa o son reactivos?</span>
+                        <svg class="faq-icon w-5 h-5 text-bosque-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-6">
+                        <p class="pb-5 text-sm text-bosque-800/80 leading-relaxed">
+                            Sí. Nuestros paseadores tienen formación en manejo respetuoso y lenguaje canino. Para perros reactivos con otros animales asignamos exclusivamente paseos individuales y elegimos rutas tranquilas en horarios de baja afluencia.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item bg-white rounded-2xl border border-crema-200 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 font-bold text-bosque-900 hover:text-terracota-500 transition-colors cursor-pointer">
+                        <span>¿Con cuánta antelación debo reservar o cancelar?</span>
+                        <svg class="faq-icon w-5 h-5 text-bosque-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-6">
+                        <p class="pb-5 text-sm text-bosque-800/80 leading-relaxed">
+                            Recomendamos reservar con al menos 24 horas de antelación para garantizar disponibilidad, especialmente si es tu primer paseo. Puedes modificar o cancelar cualquier paseo gratuitamente hasta 4 horas antes de la hora acordada.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FORMULARIO DE RESERVA / CONTACTO INTERACTIVO -->
+    <section id="reservar" class="py-20 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[2.5rem] shadow-xl border border-crema-200 overflow-hidden grid lg:grid-cols-12">
+                
+                <!-- Columna Izquierda: Info de Reserva -->
+                <div class="lg:col-span-5 bg-bosque-700 text-white p-8 sm:p-12 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-terracota-500 text-xs font-bold uppercase tracking-wider mb-4">Sin compromiso</span>
+                        <h2 class="text-3xl font-extrabold mb-4 leading-tight">Reserva el próximo paseo de tu peludo</h2>
+                        <p class="text-crema-100/85 text-sm leading-relaxed mb-8">
+                            Rellena tus datos y te contactaremos por WhatsApp o teléfono en menos de 30 minutos para confirmar disponibilidad y agendar la presentación gratuita.
+                        </p>
+
+                        <div class="space-y-4 text-sm">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0">🎁</div>
+                                <span><strong>50% DTO</strong> en tu primer paseo de prueba</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0">🤝</div>
+                                <span>Presentación previa gratuita con el paseador</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0">💳</div>
+                                <span>Pagas solo después de realizarse el paseo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-bosque-600 text-xs text-crema-200/80">
+                        <p class="font-semibold text-white mb-1">¿Prefieres hablar directamente?</p>
+                        <p>Llámanos o escríbenos al <strong>+34 612 345 678</strong></p>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formulario con Validación JS -->
+                <div class="lg:col-span-7 p-8 sm:p-12 relative">
+                    <form id="booking-form" novalidate class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <!-- Nombre del dueño -->
+                            <div>
+                                <label for="ownerName" class="block text-xs font-bold uppercase tracking-wider text-bosque-800 mb-2">Tu Nombre *</label>
+                                <input type="text" id="ownerName" name="ownerName" placeholder="Ej. Laura García" required
+                                    class="w-full px-4 py-3.5 rounded-2xl bg-crema-50 border border-crema-200 text-bosque-900 text-sm focus:outline-none focus:border-bosque-600 focus:ring-2 focus:ring-bosque-600/20 transition-all">
+                                <p class="error-msg hidden text-xs text-red-600 font-medium mt-1">Por favor, introduce tu nombre.</p>
+                            </div>
+
+                            <!-- Teléfono -->
+                            <div>
+                                <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-bosque-800 mb-2">Teléfono / WhatsApp *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="Ej. 612 345 678" required
+                                    class="w-full px-4 py-3.5 rounded-2xl bg-crema-50 border border-crema-200 text-bosque-900 text-sm focus:outline-none focus:border-bosque-600 focus:ring-2 focus:ring-bosque-600/20 transition-all">
+                                <p class="error-msg hidden text-xs text-red-600 font-medium mt-1">Introduce un teléfono válido (mín. 9 dígitos).</p>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <!-- Nombre del perro -->
+                            <div>
+                                <label for="dogName" class="block text-xs font-bold uppercase tracking-wider text-bosque-800 mb-2">Nombre de tu perro *</label>
+                                <input type="text" id="dogName" name="dogName" placeholder="Ej. Toby" required
+                                    class="w-full px-4 py-3.5 rounded-2xl bg-crema-50 border border-crema-200 text-bosque-900 text-sm focus:outline-none focus:border-bosque-600 focus:ring-2 focus:ring-bosque-600/20 transition-all">
+                                <p class="error-msg hidden text-xs text-red-600 font-medium mt-1">Dinos cómo se llama tu peludo.</p>
+                            </div>
+
+                            <!-- Tamaño del perro -->
+                            <div>
+                                <label for="dogSize" class="block text-xs font-bold uppercase tracking-wider text-bosque-800 mb-2">Tamaño del perro *</label>
+                                <select id="dogSize" name="dogSize" required
+                                    class="w-full px-4 py-3.5 rounded-2xl bg-crema-50 border border-crema-200 text-bosque-900 text-sm focus:outline-none focus:border-bosque-600 focus:ring-2 focus:ring-bosque-600/20 transition-all">
+                                    <option value="">Selecciona tamaño...</option>
+                                    <option value="Pequeño (menos de 10 kg)">Pequeño (menos de 10 kg)</option>
+                                    <option value="Mediano (10 - 25 kg)">Mediano (10 - 25 kg)</option>
+                                    <option value="Grande (25 - 40 kg)">Grande (25 - 40 kg)</option>
+                                    <option value="Gigante (más de 40 kg)">Gigante (más de 40 kg)</option>
+                                </select>
+                                <p class="error-msg hidden text-xs text-red-600 font-medium mt-1">Selecciona el tamaño de tu perro.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <!-- Tipo de servicio -->
+                            <div>
+                                <label for="serviceType" class="block text-xs font-bold uppercase tracking-wider text-bosque-800 mb-2">Tipo de Paseo *</label>
+                                <select id="serviceType" name="serviceType" required
+                                    class="w-full px-4 py-3.5 rounded-2xl bg-crema-50 border border-crema-200 text-bosque-900 text-sm focus:outline-none focus:border-bosque-600 focus:ring-2 focus:ring-bosque-600/20 transition-all">
+                                    <option value="Paseo Express (30 min - 12€)">Paseo Express (30 min - 12€)</option>
+                                    <option value="Paseo Aventura (60 min - 18€)" selected>Paseo Aventura (60 min - 18€)</option>
+                                    <option value="Bono Semanal (5 paseos - 75€)">Bono Semanal (5 paseos - 75€)</option>
+                                </select>
+                            </div>
+
+                            <!-- Fecha preferida -->
+                            <div>
+                                <label for="walkDate" class="block text-xs font-bold uppercase tracking-wider text-bosque-800 mb-2">Fecha deseada *</label>
+                                <input type="date" id="walkDate" name="walkDate" required
+                                    class="w-full px-4 py-3.5 rounded-2xl bg-crema-50 border border-crema-200 text-bosque-900 text-sm focus:outline-none focus:border-bosque-600 focus:ring-2 focus:ring-bosque-600/20 transition-all">
+                                <p class="error-msg hidden text-xs text-red-600 font-medium mt-1">Elige una fecha válida.</p>
+                            </div>
+                        </div>
+
+                        <!-- Notas adicionales -->
+                        <div>
+                            <label for="notes" class="block text-xs font-bold uppercase tracking-wider text-bosque-800 mb-2">Notas sobre tu perro (opcional)</label>
+                            <textarea id="notes" name="notes" rows="2" placeholder="Barrio, horario preferido, si toma medicación o tiene alergias..."
+                                class="w-full px-4 py-3 rounded-2xl bg-crema-50 border border-crema-200 text-bosque-900 text-sm focus:outline-none focus:border-bosque-600 focus:ring-2 focus:ring-bosque-600/20 transition-all"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-terracota-500 hover:bg-terracota-600 text-white font-bold text-base py-4 rounded-2xl shadow-lg shadow-terracota-500/25 transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer">
+                            Solicitar Reserva Ahora
+                        </button>
+                    </form>
+
+                    <!-- Mensaje de Confirmación Elegante (Oculto por defecto) -->
+                    <div id="confirmation-box" class="hidden text-center py-8 px-4">
+                        <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-bosque-900 mb-2">¡Solicitud recibida con éxito!</h3>
+                        <p id="confirmation-details" class="text-bosque-800/80 text-sm max-w-md mx-auto mb-6 leading-relaxed"></p>
+                        <div class="bg-crema-100 rounded-2xl p-4 max-w-md mx-auto mb-6 text-left text-xs text-bosque-800 space-y-1.5 border border-crema-200" id="summary-card"></div>
+                        <button id="reset-form-btn" class="px-6 py-3 rounded-xl bg-bosque-700 hover:bg-bosque-800 text-white font-bold text-sm transition-colors cursor-pointer">
+                            Hacer otra reserva
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER COMPLETO -->
+    <footer class="bg-bosque-900 text-crema-100 pt-16 pb-10 border-t border-bosque-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-bosque-800">
+                
+                <!-- Marca y descripción -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-terracota-500 text-white flex items-center justify-center">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 10c-2.21 0-4 1.79-4 4 0 1.86 1.28 3.41 3 3.86V20h2v-2.14c1.72-.45 3-2 3-3.86 0-2.21-1.79-4-4-4zm-6.5-1C6.88 9 8 7.88 8 6.5S6.88 4 5.5 4 3 5.12 3 6.5 4.12 9 5.5 9zm13 0c1.38 0 2.5-1.12 2.5-2.5S19.88 4 18.5 4 16 5.12 16 6.5s1.12 2.5 2.5 2.5zM9.5 6C10.88 6 12 4.88 12 3.5S10.88 1 9.5 1 7 2.12 7 3.5 8.12 6 9.5 6zm5 0c1.38 0 2.5-1.12 2.5-2.5S15.88 1 14.5 1 12 2.12 12 3.5 13.12 6 14.5 6z"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">Patitas<span class="text-terracota-500">Felices</span></span>
+                    </div>
+                    <p class="text-sm text-crema-200/75 leading-relaxed mb-5">
+                        Cuidamos de la felicidad física y emocional de tu perro con paseos seguros, divertidos y 100% monitoreados.
+                    </p>
+                    <!-- Redes Sociales -->
+                    <div class="flex items-center gap-3">
+                        <a href="#reservar" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-bosque-800 hover:bg-terracota-500 text-white flex items-center justify-center transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#reservar" aria-label="Facebook" class="w-9 h-9 rounded-xl bg-bosque-800 hover:bg-terracota-500 text-white flex items-center justify-center transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                        </a>
+                        <a href="#reservar" aria-label="TikTok" class="w-9 h-9 rounded-xl bg-bosque-800 hover:bg-terracota-500 text-white flex items-center justify-center transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Enlaces rápidos -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Navegación</h4>
+                    <ul class="space-y-2.5 text-sm text-crema-200/80">
+                        <li><a href="#como-funciona" class="hover:text-terracota-500 transition-colors">Cómo Funciona</a></li>
+                        <li><a href="#servicios" class="hover:text-terracota-500 transition-colors">Servicios y Tarifas</a></li>
+                        <li><a href="#beneficios" class="hover:text-terracota-500 transition-colors">Por Qué Elegirnos</a></li>
+                        <li><a href="#testimonios" class="hover:text-terracota-500 transition-colors">Opiniones de Clientes</a></li>
+                        <li><a href="#faq" class="hover:text-terracota-500 transition-colors">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Horarios y Cobertura -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Horarios y Cobertura</h4>
+                    <ul class="space-y-2.5 text-sm text-crema-200/80">
+                        <li><strong class="text-white">Lunes a Viernes:</strong> 07:30 – 21:30</li>
+                        <li><strong class="text-white">Sábados y Domingos:</strong> 09:00 – 20:00</li>
+                        <li class="pt-1"><strong class="text-white">Zonas:</strong> Madrid Centro, Salamanca, Chamberí, Retiro, Chamartín y Arganzuela.</li>
+                    </ul>
+                </div>
+
+                <!-- Contacto -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Contacto Directo</h4>
+                    <ul class="space-y-2.5 text-sm text-crema-200/80">
+                        <li>📞 +34 612 345 678</li>
+                        <li>✉️ hola@patitasfelices.es</li>
+                        <li>📍 Calle del Bosque 24, Madrid</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-crema-200/60">
+                <p>© 2026 Patitas Felices S.L. Todos los derechos reservados.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Política de Privacidad</a>
+                    <a href="#" class="hover:text-white transition-colors">Términos de Servicio</a>
+                    <a href="#" class="hover:text-white transition-colors">Seguro Veterinario</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification para selección de planes -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-bosque-800 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-bosque-600 flex items-center gap-3 max-w-sm">
+        <span class="w-8 h-8 rounded-xl bg-terracota-500 flex items-center justify-center shrink-0">🐾</span>
+        <p id="toast-text" class="text-sm font-medium"></p>
+    </div>
+
+    <!-- JAVASCRIPT INTERACTIVO -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. MENÚ MÓVIL RESPONSIVO
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-open');
+            const iconClose = document.getElementById('icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    iconOpen.classList.add('hidden');
+                    iconClose.classList.remove('hidden');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+            // 2. SOMBRA EN NAVBAR AL HACER SCROLL
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('shadow-md', 'bg-crema-50/95');
+                } else {
+                    navbar.classList.remove('shadow-md', 'bg-crema-50/95');
+                }
+            });
+
+            // 3. ACORDEÓN DE PREGUNTAS FRECUENTES (FAQ)
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const trigger = item.querySelector('.faq-trigger');
+                trigger.addEventListener('click', () => {
+                    const isCurrentlyActive = item.classList.contains('active');
+                    
+                    // Cerrar todos los items abiertos
+                    faqItems.forEach(i => i.classList.remove('active'));
+                    
+                    // Si no estaba abierto, abrirlo
+                    if (!isCurrentlyActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // 4. FILTRO INTERACTIVO DE TESTIMONIOS
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const testimonialCards = document.querySelectorAll('.testimonial-card');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Actualizar estado visual de los botones
+                    filterButtons.forEach(b => {
+                        b.classList.remove('bg-bosque-700', 'text-white', 'active');
+                        b.classList.add('bg-crema-100', 'text-bosque-800');
+                    });
+                    btn.classList.remove('bg-crema-100', 'text-bosque-800');
+                    btn.classList.add('bg-bosque-700', 'text-white', 'active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    testimonialCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filterValue === 'all' || category === filterValue) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 5. CONFIGURAR FECHA MÍNIMA EN EL FORMULARIO (HOY)
+            const dateInput = document.getElementById('walkDate');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+                dateInput.value = today;
+            }
+
+            // 6. VALIDACIÓN Y ENVÍO DEL FORMULARIO DE RESERVA
+            const bookingForm = document.getElementById('booking-form');
+            const confirmationBox = document.getElementById('confirmation-box');
+            const confirmationDetails = document.getElementById('confirmation-details');
+            const summaryCard = document.getElementById('summary-card');
+            const resetFormBtn = document.getElementById('reset-form-btn');
+
+            function showError(input, show) {
+                const errorEl = input.parentElement.querySelector('.error-msg');
+                if (show) {
+                    input.classList.add('border-red-500', 'ring-2', 'ring-red-500/20');
+                    if (errorEl) errorEl.classList.remove('hidden');
+                } else {
+                    input.classList.remove('border-red-500', 'ring-2', 'ring-red-500/20');
+                    if (errorEl) errorEl.classList.add('hidden');
+                }
+            }
+
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                const ownerName = document.getElementById('ownerName');
+                const phone = document.getElementById('phone');
+                const dogName = document.getElementById('dogName');
+                const dogSize = document.getElementById('dogSize');
+                const serviceType = document.getElementById('serviceType');
+                const walkDate = document.getElementById('walkDate');
+                const notes = document.getElementById('notes');
+
+                // Validar Nombre
+                if (ownerName.value.trim().length < 2) {
+                    showError(ownerName, true);
+                    isValid = false;
+                } else {
+                    showError(ownerName, false);
+                }
+
+                // Validar Teléfono (al menos 9 dígitos)
+                const cleanPhone = phone.value.replace(/\D/g, '');
+                if (cleanPhone.length < 9) {
+                    showError(phone, true);
+                    isValid = false;
+                } else {
+                    showError(phone, false);
+                }
+
+                // Validar Nombre del Perro
+                if (dogName.value.trim().length < 1) {
+                    showError(dogName, true);
+                    isValid = false;
+                } else {
+                    showError(dogName, false);
+                }
+
+                // Validar Tamaño del Perro
+                if (!dogSize.value) {
+                    showError(dogSize, true);
+                    isValid = false;
+                } else {
+                    showError(dogSize, false);
+                }
+
+                // Validar Fecha
+                if (!walkDate.value) {
+                    showError(walkDate, true);
+                    isValid = false;
+                } else {
+                    showError(walkDate, false);
+                }
+
+                if (!isValid) return;
+
+                // Formatear fecha legible
+                const formattedDate = new Date(walkDate.value + 'T00:00:00').toLocaleDateString('es-ES', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long'
+                });
+
+                // Mostrar confirmación elegante
+                confirmationDetails.innerHTML = `¡Gracias, <strong>${ownerName.value.trim()}</strong>! Hemos registrado la solicitud para <strong>${dogName.value.trim()}</strong>. Te escribiremos al <strong>${phone.value.trim()}</strong> en breve.`;
+                
+                summaryCard.innerHTML = `
+                    <p><strong>🐾 Peludo:</strong> ${dogName.value.trim()} (${dogSize.value})</p>
+                    <p><strong>🦮 Servicio:</strong> ${serviceType.value}</p>
+                    <p><strong>📅 Fecha preferida:</strong> ${formattedDate}</p>
+                    ${notes.value.trim() ? `<p><strong>📝 Notas:</strong> ${notes.value.trim()}</p>` : ''}
+                `;
+
+                bookingForm.classList.add('hidden');
+                confirmationBox.classList.remove('hidden');
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                bookingForm.reset();
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+                confirmationBox.classList.add('hidden');
+                bookingForm.classList.remove('hidden');
+            });
+        });
+
+        // 7. FUNCIÓN GLOBAL PARA SELECCIONAR PLAN DESDE LAS TARJETAS DE PRECIOS
+        function selectServicePlan(planName) {
+            const serviceSelect = document.getElementById('serviceType');
+            const reserveSection = document.getElementById('reservar');
+            const bookingForm = document.getElementById('booking-form');
+            const confirmationBox = document.getElementById('confirmation-box');
+
+            // Asegurar que el formulario sea visible si ya se había enviado uno
+            if (confirmationBox && !confirmationBox.classList.contains('hidden')) {
+                confirmationBox.classList.add('hidden');
+                bookingForm.classList.remove('hidden');
+            }
+
+            // Seleccionar opción en el formulario
+            if (serviceSelect) {
+                serviceSelect.value = planName;
+            }
+
+            // Desplazamiento suave hasta el formulario
+            if (reserveSection) {
+                reserveSection.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // Mostrar notificación Toast amigable
+            const toast = document.getElementById('toast-notification');
+            const toastText = document.getElementById('toast-text');
+            if (toast && toastText) {
+                toastText.textContent = `Plan seleccionado: ${planName}`;
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                
+                setTimeout(() => {
+                    toast.classList.add('translate-y-24', 'opacity-0');
+                }, 3500);
+            }
+        }
+    </script>
+</body>
+</html>
